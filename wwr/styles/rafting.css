@@ -65,9 +65,7 @@ h2 {
     color: var(--primary-color);
 }
 
-p,
-section,
-article {
+p, section, article, .home-grid, .trips-grid, .table-trips {
     margin: 16px;
     padding: 8px;
 }
@@ -80,6 +78,7 @@ article {
     display: block;
     width: 100%;
     height: auto;
+    border-radius: 12px;
 }
 
 .hero h1 {
@@ -110,6 +109,18 @@ article {
     border: 2px solid var(--accent2-color);
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .history h2,
 .adventure h2 {
     color: var(--secondary-color);
@@ -132,6 +143,7 @@ article {
 .history img {
     width: 100%;
     height: auto;
+    border-radius: 8px;
 }
 
 .adventure {
@@ -151,6 +163,7 @@ article {
     width: 100%;
     height: 130px;
     object-fit: cover;
+    border-radius: 6px;
 }
 
 .adventure figcaption {
@@ -373,12 +386,146 @@ h1 {
     line-height: 1.4;
 }
 
+.home-grid {
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.home-grid .experience h2, 
+.home-grid .adventures h2 {
+    text-align: center;
+}
+
+.home-grid .experience img, 
+.home-grid .adventures img {
+    display: block;
+    width: 100%;
+    height: 18rem;
+    object-fit: cover;
+    border-radius: 12px;    
+}
+
+.experience, .adventures {
+    padding: 12px;
+    border-radius: 12px;
+    background-color: var(--accent2-color);
+}
+
+.cta-link {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 16px auto;
+    padding: 16px;
+    background-color: var(--accent1-color);
+    color: #000;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.cta-link:hover {
+    background-color: var(--hover-color);
+}
+
+.user-subs {
+    margin-top: 24px;
+}
+
+.user-subs h2 {
+    text-align: center;
+}
+
+.user-subs .form-item {
+    padding: 14px;
+}
+
+.user-subs button {
+    display: block;
+    margin: 15px auto 0 auto;
+    padding: 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: var(--accent2-color);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.user-subs button:hover {
+    background-color: var(--hover-color);
+}
+
+th, td {
+    padding: 6px;
+}
+
+.trips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.trips-grid img{
+    width: 100%;
+    height: 18rem;
+    object-fit: cover;
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.trips-img:last-child {
+    grid-column: 1 / -1;
+}
+
+.trips-img {
+    padding: 8px;
+    border-radius: 12px;
+    background-color: var(--secondary-color);
+}
+
+.trips-img h2 {
+    text-align: center;
+    padding: 10px;
+}
+
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+table {
+    width: 100%;
+    height: auto;
+}
+
+table caption {
+    text-align: center;
+    margin: 12px;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: #23baa9;
+}
+
+th[scope="row"] {
+    background-color: #062029;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+}
+
+
 @media screen and (max-width: 600px) {
     header {
         grid-template-columns: 90px 1fr;
         padding: 8px;
     }
-
+    
     header img {
         width: 90px;
     }
@@ -502,4 +649,19 @@ h1 {
         max-width: 320px;
         margin: 0 auto;
     }
+
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-trips {
+        overflow-x: auto;
+    }
 }
+
+
+
